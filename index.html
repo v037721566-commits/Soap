@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="手工皂計算">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>手工皂計算</title>
 <style>
 :root{--bg:#faf6f0;--c:#fff;--t:#2b2622;--m:#8a7f74;--a:#b5651d;--l:#e6ddd0}
 @media(prefers-color-scheme:dark){:root{--bg:#1c1917;--c:#292524;--t:#f2ede6;--m:#a39a8f;--a:#e08a3c;--l:#44403c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px -apple-system,"PingFang TC",sans-serif;padding:env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 24px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}.it>span,.card{min-width:0;overflow-wrap:anywhere}input[type=file]{width:100%;max-width:100%}.card input:not([type=checkbox]),.card select{max-width:100%}body{margin:0;background:var(--bg);color:var(--t);font:16px -apple-system,"PingFang TC",sans-serif;padding:env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 24px)}
 h1{font-size:20px;margin:14px 0 8px}h2{font-size:16px;margin:0 0 8px}
 .card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:12px;margin:10px 0}
 input,select,textarea,button{font:inherit;color:var(--t);background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:10px;min-width:0}
@@ -102,6 +102,7 @@ $("sapfile").onchange=function(){rd($("sapfile"),function(d){var a=d.oils||d.cus
 if(d.prices)for(var k in d.prices){var v=+d.prices[k];if(v>0)prices[k]=v}
 sv("sp_custom",custom);sv("sp_price",prices);showSap();refreshRows();calc();alert("已匯入 "+n+" 項油品皂化價")})};
 $("list").oninput=function(e){var i=e.target.dataset.i;if(i===undefined)return;var n=oils()[i][0],v=parseFloat(e.target.value);if(v>0)prices[n]=v;else delete prices[n];sv("sp_price",prices);calc()};
+(function(){var m=document.querySelector("meta[name=viewport]"),c=m.content;function fix(){m.content=c.replace("initial-scale=1","initial-scale=1.0001");setTimeout(function(){m.content=c;window.scrollTo(0,window.pageYOffset)},300)}window.addEventListener("orientationchange",fix);window.addEventListener("pageshow",fix)})();
 function tab(p){["calc","sap","saved"].forEach(function(x){$(x).classList.toggle("hide",x!==p)});
 document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});if(p==="sap")showSap();if(p==="saved")showSaved()}
 document.querySelector(".tabs").onclick=function(e){if(e.target.dataset.p)tab(e.target.dataset.p)};
