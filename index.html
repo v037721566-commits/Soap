@@ -7,19 +7,19 @@
 <style>
 :root{--bg:#faf6f0;--c:#fff;--t:#2b2622;--m:#8a7f74;--a:#b5651d;--l:#e6ddd0}
 @media(prefers-color-scheme:dark){:root{--bg:#1c1917;--c:#292524;--t:#f2ede6;--m:#a39a8f;--a:#e08a3c;--l:#44403c}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}.it>span,.card{min-width:0;overflow-wrap:anywhere}input[type=file]{width:100%;max-width:100%}.card input:not([type=checkbox]),.card select{max-width:100%}body{margin:0;background:var(--bg);color:var(--t);font:16px -apple-system,"PingFang TC",sans-serif;padding:env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 24px)}
-h1{font-size:20px;margin:14px 0 8px}h2{font-size:16px;margin:0 0 8px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}.it>span,.card{min-width:0;overflow-wrap:anywhere}input[type=file]{width:100%;max-width:100%}.card input:not([type=checkbox]),.card select{max-width:100%}body{margin:0;background:var(--bg);color:var(--t);font:18px -apple-system,"PingFang TC",sans-serif;padding:env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 24px)}
+h1{font-size:25px;margin:14px 0 8px}h2{font-size:20px;margin:0 0 8px}
 .card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:12px;margin:10px 0}
 input,select,textarea,button{font:inherit;color:var(--t);background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:10px;min-width:0}
 button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{background:var(--l);color:var(--t)}
-.row{display:flex;gap:6px;align-items:center;margin:6px 0}.row select{flex:1}.row input.gr{width:90px}
+.row{display:flex;gap:6px;align-items:center;margin:6px 0}.row select{flex:1}.row input.gr{width:100px}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.res div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}.res b{display:block;font-size:22px;color:var(--a)}
-.res small,.m{color:var(--m);font-size:13px}
-.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}.warn{background:rgba(211,51,51,.12);color:#d33;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px}.pr{width:110px}.it.c{align-items:center;gap:8px}.it.c>span:nth-child(2){flex:1;color:var(--t);font-weight:400}input[type=checkbox]{width:22px;height:22px;padding:0}.tabs button{flex:1;background:var(--l);color:var(--t)}.tabs button.on{background:var(--a);color:#fff}
+.res div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}.res b{display:block;font-size:29px;color:var(--a)}
+.res small,.m{color:var(--m);font-size:15px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}.tabs button{font-size:18px}.warn{background:rgba(211,51,51,.12);color:#d33;border-radius:10px;padding:8px 10px;font-size:16px;margin-top:8px}.pr{width:130px}.it.c{align-items:center;gap:8px}.it.c>span:nth-child(2){flex:1;color:var(--t);font-weight:400}.it.c>span.sv{flex:none;color:var(--a);font-weight:600;font-size:21px}@media(orientation:portrait){.pr,.hl{display:none}}@media(orientation:landscape){.hp{display:none}}input[type=checkbox]{width:22px;height:22px;padding:0}.tabs button{flex:1;background:var(--l);color:var(--t)}.tabs button.on{background:var(--a);color:#fff}
 .it{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid var(--l)}
 .it span:last-child{color:var(--a);font-weight:600}textarea{width:100%;height:90px}
-.hide{display:none}label{font-size:14px;color:var(--m)}
+.hide{display:none}label{font-size:17px;color:var(--m)}
 </style></head><body>
 <h1>🧼 手工皂計算機</h1>
 <div class="tabs"><button class="on" data-p="calc">計算</button><button data-p="sap">皂化價</button><button data-p="saved">配方</button></div>
@@ -32,15 +32,15 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 <div class="row"><label style="flex:1">超脂 %</label><input id="sf" type="number" inputmode="decimal" value="5" style="width:90px"></div>
 <div class="row"><label style="flex:1">水量 (氫氧化鈉的幾倍)</label><input id="wp" type="number" step="0.01" inputmode="decimal" value="2" style="width:90px"></div>
 <div class="res"><div><small>總油重 g</small><b id="oil">0</b></div><div><small>氫氧化鈉 g</small><b id="naoh">0</b></div>
-<div><small>水 g</small><b id="water">0</b></div><div><small>鹼液濃度 %</small><b id="conc">0</b></div></div>
-<div id="warn" class="warn hide"></div>
-<div class="res"><div><small>總重 g</small><b id="tw">0</b></div><div><small>油品價格</small><b id="op">0</b></div><div><small>其他添加物價格</small><input id="xp" type="number" inputmode="decimal" placeholder="0" style="width:100%;text-align:center;font-size:20px"></div><div><small>總價</small><b id="tp">0</b></div></div>
+<div><small>水 g</small><b id="water">0</b></div><div><small>鹼液濃度 %</small><b id="conc">0</b></div><div style="grid-column:1/-1"><small>總重 g</small><b id="tw">0</b></div></div>
 <p class="m" id="note"></p></div>
+<div class="card"><h2>價格參考</h2><div id="warn" class="warn hide" style="margin:0 0 8px"></div>
+<div class="res"><div><small>油品價格</small><b id="op">0</b></div><div><small>其他添加物價格</small><input id="xp" type="number" inputmode="decimal" placeholder="0" style="width:100%;text-align:center;font-size:24px"></div><div style="grid-column:1/-1"><small>總價</small><b id="tp">0</b></div></div></div>
 <div class="card"><div class="row"><input id="nm" placeholder="配方名稱" style="flex:1"><button id="save">儲存</button></div></div>
 </div>
 
 <div id="sap" class="hide"><div class="card">
-<input id="q" placeholder="搜尋油品…" style="width:100%;margin-bottom:6px"><p class="m" style="margin:0 0 6px">右側欄位可輸入該油品每 100 公克的價格，用於計算頁的成本。</p><div id="list"></div></div>
+<input id="q" placeholder="搜尋油品…" style="width:100%;margin-bottom:6px"><p class="m hp" style="margin:0 0 6px">右側數字為氫氧化鈉皂化價。將手機橫放即可輸入每 100 公克價格。</p><p class="m hl" style="margin:0 0 6px">右側數字為皂化價，右邊欄位可輸入每 100 公克價格。</p><div id="list"></div></div>
 <div class="card"><h2>自訂油品</h2><div class="row"><input id="cn" placeholder="名稱" style="flex:1"><input id="cv" placeholder="NaOH皂化價" inputmode="decimal" style="width:110px"><button id="cadd">加入</button></div>
 <p class="m">皂化價為每 1g 油所需氫氧化鈉 g 數（參考 SoapCalc），不同來源略有差異，請以供應商標示為準。</p></div>
 <div class="card"><h2>匯出 / 匯入皂化價</h2><div class="row"><button id="sapex" style="flex:1">匯出皂化價檔案</button></div><p class="m">匯入時選擇備份檔，同名油品會以檔案內的皂化價覆蓋。</p><input type="file" id="sapfile" accept=".json,application/json"></div></div>
@@ -72,7 +72,7 @@ $("tw").textContent=(t+na+w).toFixed(1);$("op").textContent=f(cost);$("tp").text
 $("note").textContent="純鹼量 "+l.toFixed(1)+" g × (1 − "+sf+"%) = "+na.toFixed(1)+" g；總重＝油＋氫氧化鈉＋水"}
 function cur(){var o=oils(),a=[];document.querySelectorAll("#rows .row").forEach(function(r){var g=parseFloat(r.querySelector("input").value)||0;if(g)a.push([o[r.querySelector("select").value][0],g])});return a}
 function showSap(){var q=$("q").value.trim().toLowerCase(),h="";
-oils().forEach(function(x,i){if(!q||x[0].toLowerCase().indexOf(q)>-1)h+='<div class="it c"><span style="flex:1">'+x[0]+'<br><small class="m">皂化價 '+x[1]+'</small></span><input class="pr" type="number" inputmode="decimal" placeholder="100g 價格" data-i="'+i+'" value="'+(prices[x[0]]||"")+'"></div>'});$("list").innerHTML=h}
+oils().forEach(function(x,i){if(!q||x[0].toLowerCase().indexOf(q)>-1)h+='<div class="it c"><span style="flex:1;font-size:19px">'+x[0]+'</span><span class="sv">'+x[1]+'</span><input class="pr" type="number" inputmode="decimal" placeholder="100g 價格" data-i="'+i+'" value="'+(prices[x[0]]||"")+'"></div>'});$("list").innerHTML=h}
 function showSaved(){var h="";saved.forEach(function(s,i){h+='<label class="it c"><input type="checkbox" data-c="'+i+'"><span><b>'+s.n.replace(/</g,"&lt;")+'</b><br><small class="m">'+s.o.map(function(x){return x[0].split(" ")[0]+" "+x[1]+"g"}).join("、")+'</small></span><span><button class="g" data-l="'+i+'">載入</button> <button class="g" data-d="'+i+'">刪</button></span></label>'});
 $("slist").innerHTML=h||'<p class="m">尚無儲存的配方</p>'}
 $("slist").onclick=function(e){var l=e.target.dataset.l,d=e.target.dataset.d;
