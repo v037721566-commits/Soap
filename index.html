@@ -41,7 +41,7 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 <p class="m">選擇倍數後，上方各油品的克數會同步改變，直接照數字秤重。</p></div>
 <div class="card tight"><h2>價格參考</h2><div id="warn" class="warn hide" style="margin:0 0 8px"></div>
 <div class="res"><div><small>油品價格</small><b id="op">0</b></div><div><small>其他添加物價格</small><input id="xp" type="number" inputmode="decimal" placeholder="0" style="width:100%;text-align:center;font-size:24px"></div><div style="grid-column:1/-1"><small>總價</small><b id="tp">0</b></div></div></div>
-<div class="card tight"><div class="row"><input id="nm" placeholder="配方名稱" style="flex:1"><button id="save">儲存</button></div></div>
+<div class="card tight"><div class="row"><input id="nm" placeholder="配方名稱" style="flex:1"><button id="save">儲存</button><button class="g" id="clr">清除</button></div></div>
 </div>
 
 <div id="sap" class="hide"><div class="card">
@@ -139,12 +139,13 @@ if(!tot){alert("請先輸入油品克數");return}
 var na=$("naoh").textContent,wa=$("water").textContent;
 it.push({d:1},{t:"氫氧化鈉 "+(na?na+"g":"—")},{t:"水 "+(wa?wa+"g":"—")},{t:"總重 "+$("tw").textContent+"g"});
 var W=1080,P=72,F=64,LH=Math.round(F*1.55),cv=document.createElement("canvas"),x=cv.getContext("2d"),font="bold "+F+"px -apple-system,'PingFang TC',sans-serif";
-x.font=font;var ex=$("ex").value.trim();
+x.font=font;var ex=$("ex").value.trim(),nmv=$("nm").value.trim();if(nmv)it.unshift.apply(it,wrapT(x,nmv,W-2*P-284).map(function(l){return{t:l}}));
 if(ex){it.push({d:1},{t:"其它添加及說明："});wrapT(x,ex,W-2*P).forEach(function(l){it.push({t:l})})}
 cv.width=W;cv.height=Math.max(P*2+LH*it.length,P*2+314);x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,cv.height);x.fillStyle="#111";x.font=font;x.textBaseline="middle";
 it.forEach(function(e,i){var y=P+LH*i+LH/2;if(e.d){var L=(y<P+320)?W-2*P-284:W*0.74,g=16,sw=(L-3*g)/4;x.lineWidth=9;x.strokeStyle="#111";for(var k=0;k<4;k++){x.beginPath();x.moveTo(P+k*(sw+g),y);x.lineTo(P+k*(sw+g)+sw,y);x.stroke()}}else x.fillText(e.t,P,y)});
 var dt=new Date(),ds=(dt.getFullYear()-1911)+"."+(dt.getMonth()+1)+"."+dt.getDate();x.textAlign="right";x.font="bold 44px -apple-system,'PingFang TC',sans-serif";x.fillStyle="#555";x.fillText(ds,W-P,P+22);x.textAlign="left";if(logoImg.complete&&logoImg.naturalWidth)x.drawImage(logoImg,W-P-260,P+54,260,260);
 cv.toBlob(function(b){if(!b)return;cardFile=new File([b],"soap-recipe.png",{type:"image/png"});if(cardUrl)URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(b);$("cimg").src=cardUrl;$("cardm").classList.remove("hide")},"image/png")}
+$("clr").onclick=function(){if(!confirm("清除目前的油品與重量、其它添加及說明、配方名稱？"))return;$("rows").innerHTML="";addRow();$("ex").value="";$("nm").value="";calc()};
 $("cheat").onclick=drawCard;$("cclose").onclick=function(){$("cardm").classList.add("hide")};
 $("cshare").onclick=function(){if(!cardFile)return;if(navigator.canShare&&navigator.canShare({files:[cardFile]})){navigator.share({files:[cardFile]}).catch(function(){})}else{var a=document.createElement("a");a.href=cardUrl;a.download="soap-recipe.png";document.body.appendChild(a);a.click();a.remove()}};
 function sp(){$("tsp").style.height=document.querySelector(".tabs").offsetHeight+"px"}
