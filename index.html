@@ -16,7 +16,7 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .res div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}.res b{display:block;font-size:29px;color:var(--a)}
 .res small,.m{color:var(--m);font-size:15px}
-.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}.tabs button{font-size:18px}.tight{padding:8px 12px;margin:6px 0;line-height:1.2}.tight h2{margin:0 0 4px}.tight .row{margin:3px 0}.tight .res{gap:4px;margin-top:4px}.tight .res div{padding:4px}.tight .res b{line-height:1.15}.tight p{margin:4px 0}.it.c button.del{padding:6px 10px;font-size:15px;background:var(--l);color:#d33}.chips{display:flex;gap:6px}.chips button{flex:1;background:var(--l);color:var(--t);padding:10px 2px}.chips button.on{background:var(--a);color:#fff}.warn{background:rgba(211,51,51,.12);color:#d33;border-radius:10px;padding:8px 10px;font-size:16px;margin-top:8px}.pr{width:130px}.it.c{align-items:center;gap:8px}.it.c>span:nth-child(2){flex:1;color:var(--t);font-weight:400}.it.c>span.sv{flex:none;color:var(--a);font-weight:600;font-size:21px}@media(orientation:portrait){.pr,.hl{display:none}}@media(orientation:landscape){.hp{display:none}}input[type=checkbox]{width:22px;height:22px;padding:0}.tabs button{flex:1;background:var(--l);color:var(--t)}.tabs button.on{background:var(--a);color:#fff}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}.tabs button{font-size:18px}.tight{padding:8px 12px;margin:6px 0;line-height:1.2}.tight h2{margin:0 0 4px}.tight .row{margin:3px 0}.tight .res{gap:4px;margin-top:4px}.tight .res div{padding:4px}.tight .res b{line-height:1.15}.tight p{margin:4px 0}.it.c button.del{padding:6px 10px;font-size:15px;background:var(--l);color:#d33}.chips{display:flex;gap:6px}.chips button{flex:1;background:var(--l);color:var(--t);padding:10px 2px}.chips button.on{background:var(--a);color:#fff}.warn{background:rgba(211,51,51,.12);color:#d33;border-radius:10px;padding:8px 10px;font-size:16px;margin-top:8px}.pr{width:130px}.pr.nt{width:auto;flex:1.4}.it.c{align-items:center;gap:8px}.it.c>span:nth-child(2){flex:1;color:var(--t);font-weight:400}.it.c>span.sv{flex:none;color:var(--a);font-weight:600;font-size:21px}@media(orientation:portrait){.pr,.hl{display:none}}@media(orientation:landscape){.hp{display:none}}input[type=checkbox]{width:22px;height:22px;padding:0}.tabs button{flex:1;background:var(--l);color:var(--t)}.tabs button.on{background:var(--a);color:#fff}
 .it{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid var(--l)}
 .it span:last-child{color:var(--a);font-weight:600}textarea{width:100%;height:90px}
 .hide{display:none}label{font-size:17px;color:var(--m)}
@@ -44,7 +44,7 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 </div>
 
 <div id="sap" class="hide"><div class="card">
-<input id="q" placeholder="搜尋油品…" style="width:100%;margin-bottom:6px"><p class="m hp" style="margin:0 0 6px">右側數字為氫氧化鈉皂化價。將手機橫放即可輸入每 100 公克價格。</p><p class="m hl" style="margin:0 0 6px">右側數字為皂化價，右邊欄位可輸入每 100 公克價格。</p><div id="list"></div></div>
+<input id="q" placeholder="搜尋油品…" style="width:100%;margin-bottom:6px"><p class="m hp" style="margin:0 0 6px">右側數字為氫氧化鈉皂化價。將手機橫放即可輸入每 100 公克價格。</p><p class="m hl" style="margin:0 0 6px">右側數字為皂化價，右邊欄位可輸入每 100 公克價格與備註（年份、來源等）。</p><div id="list"></div></div>
 <div class="card"><h2>自訂油品</h2><textarea id="cn" rows="2" placeholder="油品名稱（可換行，完整顯示）" style="width:100%;height:56px;min-height:56px;overflow:hidden;resize:none"></textarea>
 <div class="row"><input id="cv" placeholder="NaOH皂化價（0~1）" inputmode="decimal" style="flex:1"><button id="cadd">加入</button></div>
 <p id="chint" class="m hide" style="color:var(--a);margin:0 0 6px"></p>
@@ -60,11 +60,12 @@ var BASE=[["橄欖油 Olive",.134],["椰子油 Coconut",.183],["棕櫚油 Palm",
 var $=function(i){return document.getElementById(i)};
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var custom=ld("sp_custom",[]),saved=ld("sp_saved",[]),prices=ld("sp_price",{});
+var custom=ld("sp_custom",[]),saved=ld("sp_saved",[]),prices=ld("sp_price",{}),notes=ld("sp_note",{});
 function oils(){var m=BASE.map(function(x){return x.slice()});custom.forEach(function(c){var j=m.findIndex(function(x){return x[0]===c[0]});if(j>-1)m[j]=c;else m.push(c)});return m}
 function r1(v){return Math.round(v*10)/10}
 function getMu(){var v=parseFloat($("mu").value);return v>0?v:1}
 function applyMult(){var m=getMu();document.querySelectorAll("#rows .row").forEach(function(r){var b=parseFloat(r.dataset.base)||0;r.querySelector("input").value=b?r1(b*m):""})}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function isBase(n){return BASE.some(function(x){return x[0]===n})}
 function rowHTML(n,g){var o=oils(),h='<div class="row"><select>';
 o.forEach(function(x,i){h+='<option value="'+i+'"'+(x[0]===n?' selected':'')+'>'+x[0]+'</option>'});
@@ -84,7 +85,7 @@ $("tw").textContent=(nosap?t:t+na+w).toFixed(0);$("op").textContent=f(cost);$("t
 $("note").textContent=nosap?"總重目前只含油重，補上皂化價後才會加入氫氧化鈉與水。":"純鹼量 "+l.toFixed(0)+" g × (1 − "+sf+"%) = "+na.toFixed(0)+" g；總重＝油＋氫氧化鈉＋水"}
 function cur(){var o=oils(),a=[];document.querySelectorAll("#rows .row").forEach(function(r){var g=Math.round((parseFloat(r.dataset.base)||0)*100)/100;if(g){var se=r.querySelector("select");a.push([se.options[se.selectedIndex].text,g])}});return a}
 function showSap(){var q=$("q").value.trim().toLowerCase(),h="";
-oils().forEach(function(x,i){if(!q||x[0].toLowerCase().indexOf(q)>-1)h+='<div class="it c"><span style="flex:1;font-size:19px">'+x[0]+'</span><span class="sv">'+x[1]+'</span><input class="pr" type="number" inputmode="decimal" placeholder="100g 價格" data-i="'+i+'" value="'+(prices[x[0]]||"")+'">'+(isBase(x[0])?'':'<button class="g del" data-x="'+i+'">刪除</button>')+'</div>'});$("list").innerHTML=h}
+oils().forEach(function(x,i){if(!q||x[0].toLowerCase().indexOf(q)>-1)h+='<div class="it c"><span style="flex:1;font-size:19px">'+x[0]+'</span><span class="sv">'+x[1]+'</span><input class="pr" type="number" inputmode="decimal" placeholder="100g 價格" data-i="'+i+'" value="'+(prices[x[0]]||"")+'"><input class="pr nt" type="text" placeholder="備註（年份、來源…）" data-n="'+i+'" value="'+esc(notes[x[0]]||"")+'">'+(isBase(x[0])?'':'<button class="g del" data-x="'+i+'">刪除</button>')+'</div>'});$("list").innerHTML=h}
 function showSaved(){var h="";saved.forEach(function(s,i){h+='<label class="it c"><input type="checkbox" data-c="'+i+'"><span><b>'+s.n.replace(/</g,"&lt;")+'</b><br><small class="m">'+s.o.map(function(x){return x[0].split(" ")[0]+" "+x[1]+"g"}).join("、")+'</small></span><span><button class="g" data-l="'+i+'">載入</button> <button class="g" data-d="'+i+'">刪</button></span></label>'});
 $("slist").innerHTML=h||'<p class="m">尚無儲存的配方</p>'}
 $("slist").onclick=function(e){var l=e.target.dataset.l,d=e.target.dataset.d;
@@ -109,11 +110,11 @@ $("exr").onclick=function(){var o=[];document.querySelectorAll("#slist input[typ
 if(!o.length){alert("請先勾選要匯出的配方");return}dl("soap-recipes-"+today()+".json",{type:"soap-recipes",recipes:o})};
 $("rfile").onchange=function(){rd($("rfile"),function(d){var a=d.recipes||d.saved||[],n=0;a.forEach(function(s){if(s&&s.n&&s.o){var i=saved.findIndex(function(x){return x.n===s.n});if(i>-1)saved[i]=s;else saved.push(s);n++}});
 sv("sp_saved",saved);showSaved();alert("已匯入 "+n+" 筆配方")})};
-$("sapex").onclick=function(){dl("soap-sap-"+today()+".json",{type:"soap-sap",oils:oils(),prices:prices})};
+$("sapex").onclick=function(){dl("soap-sap-"+today()+".json",{type:"soap-sap",oils:oils(),prices:prices,notes:notes})};
 $("sapfile").onchange=function(){rd($("sapfile"),function(d){var a=d.oils||d.custom||[],n=0;a.forEach(function(x){if(x&&x[0]&&x[1]>0&&x[1]<1){setCustom(String(x[0]),+x[1]);n++}});
 if(d.prices)for(var k in d.prices){var v=+d.prices[k];if(v>0)prices[k]=v}
-sv("sp_custom",custom);sv("sp_price",prices);showSap();refreshRows();calc();alert("已匯入 "+n+" 項油品皂化價")})};
-$("list").oninput=function(e){var i=e.target.dataset.i;if(i===undefined)return;var n=oils()[i][0],v=parseFloat(e.target.value);if(v>0)prices[n]=v;else delete prices[n];sv("sp_price",prices);calc()};
+if(d.notes)for(var k2 in d.notes){if(d.notes[k2])notes[k2]=String(d.notes[k2])}sv("sp_note",notes);sv("sp_custom",custom);sv("sp_price",prices);showSap();refreshRows();calc();alert("已匯入 "+n+" 項油品皂化價")})};
+$("list").oninput=function(e){var j=e.target.dataset.n;if(j!==undefined){var nn=oils()[j][0];if(e.target.value.trim())notes[nn]=e.target.value;else delete notes[nn];sv("sp_note",notes);return}var i=e.target.dataset.i;if(i===undefined)return;var n=oils()[i][0],v=parseFloat(e.target.value);if(v>0)prices[n]=v;else delete prices[n];sv("sp_price",prices);calc()};
 (function(){var m=document.querySelector("meta[name=viewport]"),c=m.content;function fix(){m.content=c.replace("initial-scale=1","initial-scale=1.0001");setTimeout(function(){m.content=c;window.scrollTo(0,window.pageYOffset)},300)}window.addEventListener("orientationchange",fix);window.addEventListener("pageshow",fix)})();
 var mcust=false;
 function syncMult(){var v=parseFloat($("mu").value);document.querySelectorAll("#mq button").forEach(function(b){b.classList.toggle("on",mcust?b.dataset.m==="c":parseFloat(b.dataset.m)===v)});$("cmr").classList.toggle("hide",!mcust)}
@@ -122,7 +123,7 @@ function grow(t){t.style.height="auto";t.style.height=Math.max(56,t.scrollHeight
 function chk(){grow($("cn"));var n=$("cn").value.replace(/\s*\n\s*/g," ").trim(),e=oils().filter(function(x){return x[0]===n})[0],h=$("chint");h.classList.toggle("hide",!e);if(e)h.textContent="⚠️ 「"+n+"」已存在（目前皂化價 "+e[1]+"），按「變更」會更新它的皂化價。";$("cadd").textContent=e?"變更":"加入"}
 $("cn").oninput=chk;
 $("list").onclick=function(e){var i=e.target.dataset.x;if(i===undefined)return;var n=oils()[i][0];if(!confirm("刪除自訂油品「"+n+"」？\n（計算頁已填入的此油品會保留名稱與克數，但無法計算氫氧化鈉）"))return;
-custom=custom.filter(function(c){return c[0]!==n});delete prices[n];sv("sp_custom",custom);sv("sp_price",prices);showSap();refreshRows();calc();chk()};
+custom=custom.filter(function(c){return c[0]!==n});delete prices[n];delete notes[n];sv("sp_note",notes);sv("sp_custom",custom);sv("sp_price",prices);showSap();refreshRows();calc();chk()};
 $("rim").onclick=function(){$("rfile").click()};
 $("sapim").onclick=function(){$("sapfile").click()};
 $("sapreset").onclick=function(){if(!confirm("將所有內建油品的皂化價還原為預設值？\n（您自行新增的油品會保留，100g 價格不受影響）"))return;var nm=BASE.map(function(x){return x[0]});custom=custom.filter(function(c){return nm.indexOf(c[0])<0});sv("sp_custom",custom);showSap();refreshRows();calc();chk();alert("已還原預設皂化價")};
