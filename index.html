@@ -121,8 +121,7 @@ $("mq").onclick=function(e){var m=e.target.dataset.m;if(!m)return;if(m==="c")mcu
 function grow(t){t.style.height="auto";t.style.height=Math.max(56,t.scrollHeight+2)+"px"}
 function chk(){grow($("cn"));var n=$("cn").value.replace(/\s*\n\s*/g," ").trim(),e=oils().filter(function(x){return x[0]===n})[0],h=$("chint");h.classList.toggle("hide",!e);if(e)h.textContent="⚠️ 「"+n+"」已存在（目前皂化價 "+e[1]+"），按「變更」會更新它的皂化價。";$("cadd").textContent=e?"變更":"加入"}
 $("cn").oninput=chk;
-$("list").onclick=function(e){var i=e.target.dataset.x;if(i===undefined)return;var n=oils()[i][0];if(!confirm("刪除自訂油品「"+n+"」？\n（計算頁中使用此油品的列也會移除）"))return;
-document.querySelectorAll("#rows .row").forEach(function(r){var se=r.querySelector("select"),o=se.options[se.selectedIndex];if(o&&o.text===n)r.remove()});
+$("list").onclick=function(e){var i=e.target.dataset.x;if(i===undefined)return;var n=oils()[i][0];if(!confirm("刪除自訂油品「"+n+"」？\n（計算頁已填入的此油品會保留名稱與克數，但無法計算氫氧化鈉）"))return;
 custom=custom.filter(function(c){return c[0]!==n});delete prices[n];sv("sp_custom",custom);sv("sp_price",prices);showSap();refreshRows();calc();chk()};
 $("rim").onclick=function(){$("rfile").click()};
 $("sapim").onclick=function(){$("sapfile").click()};
