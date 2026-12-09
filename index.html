@@ -16,32 +16,31 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .res div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}.res b{display:block;font-size:29px;color:var(--a)}
 .res small,.m{color:var(--m);font-size:15px}
-.tabs{display:flex;gap:6px;position:fixed;top:0;left:0;right:0;z-index:10;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 6px) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));border-bottom:1px solid var(--l)}.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}.mbox{max-width:520px;margin:0 auto}.mbox img{width:100%;display:block;border-radius:12px;background:#fff}.mbox .row{margin-top:10px}.ar{font-size:26px;padding:0 6px}.det{padding:8px 6px 12px;border-bottom:1px solid var(--l);line-height:1.5}.tabs button{font-size:18px}.man{box-shadow:0 0 0 2px var(--a)}.ver{font-size:14px;color:var(--m);font-weight:400}.tight{padding:8px 12px;margin:6px 0;line-height:1.2}.tight h2{margin:0 0 4px}.tight .row{margin:3px 0}.tight .res{gap:4px;margin-top:4px}.tight .res div{padding:4px}.tight .res b{line-height:1.15}.tight p{margin:4px 0}.it.c button.del{padding:6px 10px;font-size:15px;background:var(--l);color:#d33}.chips{display:flex;gap:6px}.chips button{flex:1;background:var(--l);color:var(--t);padding:10px 2px}.chips button.on{background:var(--a);color:#fff}.warn{background:rgba(211,51,51,.12);color:#d33;border-radius:10px;padding:8px 10px;font-size:16px;margin-top:8px}.pr{width:130px}.pr.nt{width:auto;flex:1.4}.it.c{align-items:center;gap:8px}.it.c>span:nth-child(2){flex:1;color:var(--t);font-weight:400}.it.c>span.sv{flex:none;color:var(--a);font-weight:600;font-size:21px}@media(orientation:portrait){.pr,.hl{display:none}}@media(orientation:landscape){.hp{display:none}}input[type=checkbox]{width:22px;height:22px;padding:0}.tabs button{flex:1;background:var(--l);color:var(--t)}.tabs button.on{background:var(--a);color:#fff}
+.tabs{display:flex;gap:6px;position:fixed;top:0;left:0;right:0;z-index:10;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 6px) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));border-bottom:1px solid var(--l)}.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}.mbox{max-width:520px;margin:0 auto}.mbox img{width:100%;display:block;border-radius:12px;background:#fff}.mbox .row{margin-top:10px}.ar{font-size:26px;padding:0 6px}.det{padding:8px 6px 12px;border-bottom:1px solid var(--l);line-height:1.5}.tabs button{font-size:18px}.cmp{font-size:15px;line-height:1.3}.cmp b{font-size:16px;color:var(--a)}.cmp h2{font-size:16px}.cmp .m{font-size:14px;margin:2px 0}.cmp .warn{font-size:14px;padding:6px 8px}.inl{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:4px 0}.inl input{width:70px;font-size:15px;padding:6px}.man{box-shadow:0 0 0 2px var(--a)}.ver{font-size:14px;color:var(--m);font-weight:400}.tight{padding:8px 12px;margin:6px 0;line-height:1.2}.tight h2{margin:0 0 4px}.tight .row{margin:3px 0}.tight .res{gap:4px;margin-top:4px}.tight .res div{padding:4px}.tight .res b{line-height:1.15}.tight p{margin:4px 0}.it.c button.del{padding:6px 10px;font-size:15px;background:var(--l);color:#d33}.chips{display:flex;gap:6px}.chips button{flex:1;background:var(--l);color:var(--t);padding:10px 2px}.chips button.on{background:var(--a);color:#fff}.warn{background:rgba(211,51,51,.12);color:#d33;border-radius:10px;padding:8px 10px;font-size:16px;margin-top:8px}.pr{width:130px}.pr.nt{width:auto;flex:1.4}.it.c{align-items:center;gap:8px}.it.c>span:nth-child(2){flex:1;color:var(--t);font-weight:400}.it.c>span.sv{flex:none;color:var(--a);font-weight:600;font-size:21px}@media(orientation:portrait){.pr,.hl{display:none}}@media(orientation:landscape){.hp{display:none}}input[type=checkbox]{width:22px;height:22px;padding:0}.tabs button{flex:1;background:var(--l);color:var(--t)}.tabs button.on{background:var(--a);color:#fff}
 .it{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid var(--l)}
 .it span:last-child{color:var(--a);font-weight:600}textarea{width:100%;height:90px}
 .hide{display:none}label{font-size:17px;color:var(--m)}
 </style></head><body>
 <div class="tabs"><button class="on" data-p="calc">計算</button><button data-p="saved">配方</button><button data-p="sap">皂化價</button></div>
 <div id="tsp"></div>
-<h1>🧼 手工皂計算機 <small class="ver">v27</small></h1>
+<h1>🧼 手工皂計算機 <small class="ver">v28</small></h1>
 
 <div id="calc">
 <div class="card"><h2>油品與重量</h2><div id="rows"></div>
 <div class="row"><button class="g" id="add" style="flex:1">＋ 新增油品</button></div></div>
 <div class="card"><h2>其它添加及說明</h2><textarea id="ex" style="height:120px" placeholder="精油、礦石粉、色粉、橘皮…（不列入氫氧化鈉計算）&#10;製作提醒、備註…"></textarea></div>
-<div class="card tight"><h2>實際用量</h2><div class="res"><div><small>氫氧化鈉 g</small><input id="ana" type="number" step="any" inputmode="decimal" style="width:100%;text-align:center;font-size:26px;font-weight:700"></div><div><small>水 g</small><input id="awa" type="number" step="any" inputmode="decimal" style="width:100%;text-align:center;font-size:26px;font-weight:700"></div><div><small>總油量 g</small><b id="oil">0</b></div><div><small>總重 g</small><b id="tw">0</b></div><div style="grid-column:1/-1"><button id="cheat" style="width:100%">配方小抄</button></div></div><p class="m" id="aut">預設為下方計算結果，可手動修改；清空欄位即恢復自動。</p></div>
-<div class="card tight">
-<div class="row"><label style="flex:1">超脂 %</label><input id="sf" type="number" inputmode="decimal" value="5" style="width:90px"></div>
-<div class="row"><label style="flex:1">水量 (氫氧化鈉的幾倍)</label><input id="wp" type="number" step="0.01" inputmode="decimal" value="2" style="width:90px"></div>
-<div id="swarn" class="warn hide"></div>
-<div class="res"><div><small>氫氧化鈉 g（計算）</small><b id="naoh">0</b></div>
-<div><small>水 g（計算）</small><b id="water">0</b></div><div style="grid-column:1/-1"><small>鹼液濃度 %</small><b id="conc">0</b></div></div>
-<p class="m" id="note"></p></div>
-<div class="card tight"><h2>倍數（依皂模容量調整）</h2><div class="chips" id="mq"><button data-m="0.5">0.5</button><button data-m="1">1</button><button data-m="2">2</button><button data-m="3">3</button><button data-m="c">自訂</button></div>
+<div class="card tight"><h2>實際用量</h2><div class="res"><div><small>氫氧化鈉 g</small><input id="ana" type="number" step="any" inputmode="decimal" style="width:100%;text-align:center;font-size:26px;font-weight:700"></div><div><small>水 g</small><input id="awa" type="number" step="any" inputmode="decimal" style="width:100%;text-align:center;font-size:26px;font-weight:700"></div><div><small>總油量 g</small><b id="oil">0</b></div><div><small>總重 g</small><b id="tw">0</b></div></div>
+<p class="m" id="aut">預設為下方計算結果，可手動修改；清空欄位即恢復自動。</p>
+<div class="m" style="margin:8px 0 4px">倍數（依皂模容量調整，上方油品克數會同步改變）</div><div class="chips" id="mq"><button data-m="0.5">0.5</button><button data-m="1">1</button><button data-m="2">2</button><button data-m="3">3</button><button data-m="c">自訂</button></div>
 <div class="row hide" id="cmr"><label style="flex:1">自訂倍數</label><input id="mu" type="number" step="0.01" inputmode="decimal" value="1" style="width:100px"></div>
-<p class="m">選擇倍數後，上方各油品的克數會同步改變，直接照數字秤重。</p></div>
-<div class="card tight"><h2>價格參考</h2><div id="warn" class="warn hide" style="margin:0 0 8px"></div>
-<div class="res"><div><small>油品價格</small><b id="op">0</b></div><div><small>其他添加物價格</small><input id="xp" type="number" inputmode="decimal" placeholder="0" style="width:100%;text-align:center;font-size:24px"></div><div style="grid-column:1/-1"><small>總價</small><b id="tp">0</b></div></div></div>
+<div class="row" style="margin-top:8px"><button id="cheat" style="width:100%">配方小抄</button></div></div>
+<div class="card tight cmp">
+<div class="inl"><span>超脂 %</span><input id="sf" type="number" inputmode="decimal" value="5"><span>水量倍數</span><input id="wp" type="number" step="0.01" inputmode="decimal" value="2"></div>
+<div id="swarn" class="warn hide"></div>
+<div class="inl"><span>計算：氫氧化鈉 <b id="naoh">0</b>g</span><span>水 <b id="water">0</b>g</span><span>濃度 <b id="conc">0</b>%</span></div>
+<p class="m" id="note"></p></div>
+<div class="card tight cmp"><h2>價格參考</h2><div id="warn" class="warn hide" style="margin:0 0 6px"></div>
+<div class="inl"><span>油品價格 <b id="op">0</b></span><span>其他添加物價格 <input id="xp" type="number" inputmode="decimal" placeholder="0" style="width:70px"></span><span>總價 <b id="tp">0</b></span></div></div>
 <div class="card tight"><div class="row"><input id="nm" placeholder="配方名稱" style="flex:1"><button id="save">儲存</button><button class="g" id="clr">清除</button></div></div>
 </div>
 
