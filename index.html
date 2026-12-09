@@ -21,7 +21,7 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 .it span:last-child{color:var(--a);font-weight:600}textarea{width:100%;height:90px}
 .hide{display:none}label{font-size:17px;color:var(--m)}
 </style></head><body>
-<div id="hdr"><h1>🧼 手工皂計算機 <small class="ver">v34</small></h1>
+<div id="hdr"><h1>🧼 手工皂計算機 <small class="ver">v35</small></h1>
 <div class="tabs"><button class="on" data-p="calc">計算</button><button data-p="saved">配方</button><button data-p="sap">皂化價</button></div>
 <div id="nmbar" class="row"><input id="nm" placeholder="配方名稱" style="flex:1"><button id="save">儲存</button><button class="g" id="clr">清除</button></div></div>
 <div id="tsp"></div>
@@ -48,7 +48,7 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 </div>
 
 <div id="sap" class="hide"><div class="card">
-<input id="q" placeholder="搜尋油品…" style="width:100%;margin-bottom:6px"><p class="m hp" style="margin:0 0 6px">右側數字為氫氧化鈉皂化價。將手機橫放即可輸入每 100 公克價格。</p><p class="m hl" style="margin:0 0 6px">右側數字為皂化價，右邊欄位可輸入每 100 公克價格與備註（年份、來源等）。</p><div id="list"></div></div>
+<input id="q" placeholder="搜尋油品…" style="width:100%;margin-bottom:6px"><p class="m hp" style="margin:0 0 6px">右側數字為氫氧化鈉皂化價。點選油品即可輸入每 100 公克價格與備註。</p><p class="m hl" style="margin:0 0 6px">右側數字為皂化價，右邊欄位可輸入每 100 公克價格與備註（年份、來源等）。</p><div id="list"></div></div>
 <div class="card"><h2>自訂油品</h2><textarea id="cn" rows="2" placeholder="油品名稱（可換行，完整顯示）" style="width:100%;height:56px;min-height:56px;overflow:hidden;resize:none"></textarea>
 <div class="row"><input id="cv" placeholder="NaOH皂化價（0~1）" inputmode="decimal" style="flex:1"><button id="cadd">加入</button></div>
 <p id="chint" class="m hide" style="color:var(--a);margin:0 0 6px"></p>
@@ -60,6 +60,10 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 <div class="card"><h2>匯入配方</h2><p class="m">選擇之前匯出的備份檔，同名配方會被覆蓋。<br>「還原預設配方」只會還原上方勾選的配方，沒勾選的不變動。</p><div class="row"><button id="rim" style="flex:1">匯入</button><button class="g" id="rdef" style="flex:1">還原預設配方</button></div>
 <div class="row"><button class="g" id="rpick" style="width:100%">從預設挑選加入</button></div><input type="file" id="rfile" accept=".json,application/json" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></div></div>
 
+<div id="oilm" class="modal hide"><div class="mbox" style="background:var(--c);border-radius:14px;padding:14px"><h2 id="omt"></h2><p class="m" id="oms" style="margin:0 0 6px"></p>
+<label style="display:block;margin:8px 0 4px">每 100g 單價</label><input id="omp" type="number" step="any" inputmode="decimal" placeholder="例如 44" style="width:100%">
+<label style="display:block;margin:8px 0 4px">備註（最多 20 字）</label><input id="omn" type="text" maxlength="20" placeholder="年份、來源…" style="width:100%">
+<div class="row" style="margin-top:12px"><button class="g" id="omx" style="flex:1">取消</button><button id="omok" style="flex:1">儲存</button></div></div></div>
 <div id="defm" class="modal hide"><div class="mbox" style="background:var(--c);border-radius:14px;padding:12px"><h2>從預設配方挑選</h2><div id="deflist"></div><div class="row"><button class="g" id="defall">全選 / 取消</button><button id="defadd" style="flex:1">加入勾選的配方</button></div><div class="row"><button class="g" id="defclose" style="width:100%">關閉</button></div></div></div>
 <div id="cardm" class="modal hide"><div class="mbox"><img id="cimg" alt="配方小抄"><div class="row"><button id="cshare" style="flex:1">分享 / 儲存圖片</button><button class="g" id="cclose" style="flex:1">關閉</button></div><p class="m" style="color:#fff;text-align:center">也可以長按圖片儲存到相簿</p></div></div>
 <script>
@@ -107,7 +111,7 @@ $("tw").textContent=(t+an+aw).toFixed(0);$("op").textContent=f(cost);$("tp").tex
 $("note").textContent=nosap?"缺皂化價，氫氧化鈉與水量無法計算；可在上方「實際用量」手動輸入。":"純鹼量 "+l.toFixed(0)+" g × (1 − "+sf+"%) = "+na.toFixed(0)+" g"}
 function cur(){var o=oils(),a=[];document.querySelectorAll("#rows .row").forEach(function(r){var g=Math.round((parseFloat(r.dataset.base)||0)*100)/100;if(g){var se=r.querySelector("select");a.push([se.options[se.selectedIndex].text,g])}});return a}
 function showSap(){var q=$("q").value.trim().toLowerCase(),h="";
-oils().forEach(function(x,i){if(!q||x[0].toLowerCase().indexOf(q)>-1)h+='<div class="it c"><span style="flex:1;font-size:19px">'+x[0]+'</span><span class="sv">'+x[1]+'</span><input class="pr" type="number" inputmode="decimal" placeholder="100g 價格" data-i="'+i+'" value="'+(prices[x[0]]||"")+'"><input class="pr nt" type="text" placeholder="備註（年份、來源…）" data-n="'+i+'" value="'+esc(notes[x[0]]||"")+'">'+(isBase(x[0])?'':'<button class="g del" data-x="'+i+'">刪除</button>')+'</div>'});$("list").innerHTML=h}
+oils().forEach(function(x,i){if(!q||x[0].toLowerCase().indexOf(q)>-1)h+='<div class="it c" data-r="'+i+'"><span style="flex:1;font-size:19px">'+x[0]+'</span><span class="sv">'+x[1]+'</span><input class="pr" type="number" inputmode="decimal" placeholder="100g 價格" data-i="'+i+'" value="'+(prices[x[0]]||"")+'"><input class="pr nt" type="text" placeholder="備註（年份、來源…）" maxlength="20" data-n="'+i+'" value="'+esc(notes[x[0]]||"")+'">'+(isBase(x[0])?'':'<button class="g del" data-x="'+i+'">刪除</button>')+'</div>'});$("list").innerHTML=h}
 function showSaved(){var h="";saved.forEach(function(s,i){var m=parseFloat(s.mu)>0?parseFloat(s.mu):1,wv=(s.wp>0&&s.wp<=10)?s.wp:2;
 h+='<div class="it c"><input type="checkbox" data-c="'+i+'"><span data-o="'+i+'" style="flex:1;font-size:19px;font-weight:600;color:var(--t)">'+esc(s.n)+'</span><span class="ar" data-o="'+i+'">›</span></div><div class="det hide" id="det'+i+'">'+s.o.map(function(x){return esc(cn(x[0]))+" "+r1(x[1]*m)+"g"}).join("<br>")+'<div class="m">超脂 '+esc(s.sf)+'%・水量 '+wv+' 倍'+(m!==1?'・倍數 ×'+m:'')+((s.an||s.aw)?'<br>實際用量：氫氧化鈉 '+esc(s.an||"自動")+' g、水 '+esc(s.aw||"自動")+' g':'')+'</div>'+(s.ex?'<div style="white-space:pre-wrap;margin-top:6px">'+esc(s.ex)+'</div>':'')+'<div class="row" style="margin-top:8px"><button data-l="'+i+'" style="flex:1">載入</button><button class="g" data-d="'+i+'" style="flex:1">刪除</button></div></div>'});
 $("slist").innerHTML=h||'<p class="m">尚無儲存的配方</p>'}
@@ -145,7 +149,12 @@ $("mq").onclick=function(e){var m=e.target.dataset.m;if(!m)return;if(m==="c")mcu
 function grow(t){t.style.height="auto";t.style.height=Math.max(56,t.scrollHeight+2)+"px"}
 function chk(){grow($("cn"));var n=$("cn").value.replace(/\s*\n\s*/g," ").trim(),e=oils().filter(function(x){return x[0]===n})[0],h=$("chint");h.classList.toggle("hide",!e);if(e)h.textContent="⚠️ 「"+n+"」已存在（目前皂化價 "+e[1]+"），按「變更」會更新它的皂化價。";$("cadd").textContent=e?"變更":"加入"}
 $("cn").oninput=chk;
-$("list").onclick=function(e){var i=e.target.dataset.x;if(i===undefined)return;var n=oils()[i][0];if(!confirm("刪除自訂油品「"+n+"」？\n（計算頁已填入的此油品會保留名稱與克數，但無法計算氫氧化鈉）"))return;
+var omIdx=-1;
+function openOil(i){var o=oils()[i];omIdx=i;$("omt").textContent=o[0];$("oms").textContent="氫氧化鈉皂化價 "+o[1];$("omp").value=prices[o[0]]||"";$("omn").value=notes[o[0]]||"";$("oilm").classList.remove("hide");$("omp").focus()}
+$("omx").onclick=function(){$("oilm").classList.add("hide")};
+$("omok").onclick=function(){var o=oils()[omIdx];if(!o)return;var n=o[0],v=parseFloat($("omp").value),t=$("omn").value.trim();
+if(v>0)prices[n]=v;else delete prices[n];if(t)notes[n]=t;else delete notes[n];sv("sp_price",prices);sv("sp_note",notes);showSap();calc();$("oilm").classList.add("hide")};
+$("list").onclick=function(e){var it=e.target.closest(".it"),i=e.target.dataset.x;if(i===undefined){if(it&&it.dataset.r!==undefined&&e.target.tagName!=="INPUT"&&e.target.tagName!=="BUTTON")openOil(+it.dataset.r);return}var n=oils()[i][0];if(!confirm("刪除自訂油品「"+n+"」？\n（計算頁已填入的此油品會保留名稱與克數，但無法計算氫氧化鈉）"))return;
 custom=custom.filter(function(c){return c[0]!==n});delete prices[n];delete notes[n];sv("sp_note",notes);sv("sp_custom",custom);sv("sp_price",prices);showSap();refreshRows();calc();chk()};
 function showDef(){var h="";DEF.forEach(function(d,i){var ex=saved.some(function(x){return x.n===d.n});h+='<label class="it c"><input type="checkbox" data-i="'+i+'"><span style="flex:1;font-size:19px;font-weight:600;color:var(--t)">'+esc(d.n)+'</span>'+(ex?'<span class="m">已有</span>':'')+'</label>'});$("deflist").innerHTML=h}
 $("rpick").onclick=function(){showDef();$("defm").classList.remove("hide")};
