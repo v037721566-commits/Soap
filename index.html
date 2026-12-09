@@ -23,9 +23,10 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 </style></head><body>
 <div class="tabs"><button class="on" data-p="calc">計算</button><button data-p="saved">配方</button><button data-p="sap">皂化價</button></div>
 <div id="tsp"></div>
-<h1>🧼 手工皂計算機 <small class="ver">v28</small></h1>
+<h1>🧼 手工皂計算機 <small class="ver">v29</small></h1>
 
 <div id="calc">
+<div class="card tight"><div class="row"><input id="nm" placeholder="配方名稱" style="flex:1"><button id="save">儲存</button><button class="g" id="clr">清除</button></div></div>
 <div class="card"><h2>油品與重量</h2><div id="rows"></div>
 <div class="row"><button class="g" id="add" style="flex:1">＋ 新增油品</button></div></div>
 <div class="card"><h2>其它添加及說明</h2><textarea id="ex" style="height:120px" placeholder="精油、礦石粉、色粉、橘皮…（不列入氫氧化鈉計算）&#10;製作提醒、備註…"></textarea></div>
@@ -41,7 +42,6 @@ button{background:var(--a);color:#fff;border:0;font-weight:600}button.g{backgrou
 <p class="m" id="note"></p></div>
 <div class="card tight cmp"><h2>價格參考</h2><div id="warn" class="warn hide" style="margin:0 0 6px"></div>
 <div class="inl"><span>油品價格 <b id="op">0</b></span><span>其他添加物價格 <input id="xp" type="number" inputmode="decimal" placeholder="0" style="width:70px"></span><span>總價 <b id="tp">0</b></span></div></div>
-<div class="card tight"><div class="row"><input id="nm" placeholder="配方名稱" style="flex:1"><button id="save">儲存</button><button class="g" id="clr">清除</button></div></div>
 </div>
 
 <div id="sap" class="hide"><div class="card">
